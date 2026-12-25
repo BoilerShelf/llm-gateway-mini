@@ -1,0 +1,24 @@
+# Local development only. No real values belong in this file.
+services:
+  backend:
+    build:
+      context: ./backend
+      args:
+        EXTRAS: ${EXTRAS:-}
+    ports:
+      # Loopback only: this API has no login and spends your provider key.
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    extra_hosts:
+      # Lets a model server on your own machine be reached as host.docker.internal (Linux).
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Edit the model list, then: docker compose restart
+      - ./backend/models.json:/app/models.json:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5

@@ -1,0 +1,52 @@
+{
+  "models": [
+    {
+      "id": "openai-main",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "input_price_per_million": "0.10",
+      "output_price_per_million": "0.50",
+      "price_read_on": "2026-12-03"
+    },
+    {
+      "id": "openai-backup",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "input_price_per_million": "1.00",
+      "output_price_per_million": "5.00",
+      "price_read_on": "2026-12-03"
+    },
+    {
+      "id": "anthropic",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "input_price_per_million": "0.10",
+      "output_price_per_million": "0.50",
+      "price_read_on": "2026-12-03"
+    },
+    {
+      "id": "google",
+      "provider": "google_genai",
+      "model": "gemini-3.5-flash-lite",
+      "input_price_per_million": "0.30",
+      "output_price_per_million": "2.50",
+      "price_read_on": "2026-12-03"
+    },
+    {
+      "id": "groq",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "input_price_per_million": "0.17",
+      "output_price_per_million": "0.36",
+      "price_read_on": "2026-12-03"
+    },
+    {
+      "id": "llamaindex-openai",
+      "provider": "llamaindex:openai",
+      "model": "gpt-6-luna",
+      "input_price_per_million": "0.10",
+      "output_price_per_million": "0.50",
+      "price_read_on": "2026-12-03"
+    }
+  ]
+}
