@@ -6,6 +6,8 @@ A FastAPI LLM gateway: one endpoint in front of several LLM providers, with one 
 
 You bring the model: add your own API key, or plug in your own LangChain or LlamaIndex model. Without a key the app still starts, and a chat request returns a clear error that names the variable to set.
 
+Need the full application? See [BoilerShelf AI SaaS Core](https://www.boilershelf.com/store/micro-saas-products/boilershelf-ai-saas-core?utm_source=github&utm_medium=readme&utm_campaign=llm-gateway-mini).
+
 ## Example: LLM gateway with retry and fallback
 
 A real run: the requested model pointed at an address where nothing listens, and the fallback was set to the `google` row (`gemini-3.5-flash-lite`). See [See a retry and a fallback](#see-a-retry-and-a-fallback) for how to try it.
@@ -293,6 +295,18 @@ The usage log belongs to one process. It is empty after a restart, and several s
 ## Taking it further
 
 To use this for real you would add: authentication, a database for usage records and prices, a background worker that writes them, budgets and rate limits per user, encrypted storage for provider keys, reports on cost by month, and streaming.
+
+## Free kit or full kit
+
+| | This free kit | [BoilerShelf AI SaaS Core](https://www.boilershelf.com/store/micro-saas-products/boilershelf-ai-saas-core?utm_source=github&utm_medium=readme&utm_campaign=llm-gateway-mini) |
+|---|---|---|
+| Interface | API only | Next.js dashboard |
+| Providers | LangChain providers, LlamaIndex or your own model | OpenAI, Anthropic, Gemini and Groq |
+| Usage records | Kept in memory, empty after a restart | Cost tracking with price history and CSV export |
+| Keys | Set in `backend/.env` | Provider key manager, encrypted at rest |
+| Accounts | None | Users and roles; multi-tenant billing in one edition |
+
+The full kit column comes from its product page. Editions differ.
 
 ## FAQ
 **Does it need an API key?**
